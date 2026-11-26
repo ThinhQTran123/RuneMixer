@@ -2,9 +2,15 @@
 
 Thư mục này chứa các **skill** mà mọi agent (Claude Code, Paseo agent, Codex...) phải đọc và làm theo khi làm việc trong project.
 Mỗi skill là một thư mục con có file `SKILL.md` (frontmatter `name` + `description`, sau đó là hướng dẫn).
-Claude Code tự phát hiện các skill ở `.claude/skills/`; agent khác được trỏ tới đây qua `AGENTS.md` ở gốc project và qua `.agents/skills/` (junction trỏ về chính thư mục này — chỉ sửa ở `.claude/skills/`).
+Claude Code tự phát hiện các skill ở `.claude/skills/`; agent khác được trỏ tới đây qua `AGENTS.md` ở gốc project và qua `.agents/skills/`.
 
-Bảng dưới là skill riêng của project. Thư mục này còn chứa 33 skill Unity chính thức (Unity Technologies) — danh sách đầy đủ có phân nhóm nằm trong `AGENTS.md`.
+`.agents/skills/` là **junction cục bộ** trỏ về chính thư mục này — chỉ sửa ở `.claude/skills/`. Junction không được lưu trong git (`.agents/` nằm trong `.gitignore`); sau khi clone, tạo lại bằng cmd tại gốc project:
+```
+mkdir .agents
+mklink /J .agents\skills .claude\skills
+```
+
+Skill Unity chính thức (Unity Technologies) không nằm trong repo — cài dạng plugin cho từng agent, xem `AGENTS.md` mục 2.
 
 Tài liệu gốc: [`Docs/GamePlan.md`](../../Docs/GamePlan.md). Khi skill và GamePlan mâu thuẫn → **GamePlan thắng**, và báo lại để sửa skill.
 

@@ -108,3 +108,6 @@ InitTestScene*.unity*
 # Archify skill (local only)
 /.claude/skills/archify/
 /skills-lock.json
+
+# Junction cục bộ trỏ về .claude/skills (tạo lại bằng: mklink /J .agents\skills .claude\skills)
+/.agents/
