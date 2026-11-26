@@ -111,3 +111,6 @@ InitTestScene*.unity*
 
 # Junction cục bộ trỏ về .claude/skills (tạo lại bằng: mklink /J .agents\skills .claude\skills)
 /.agents/
+
+# Claude Code settings cá nhân (không commit)
+/.claude/settings.local.json
